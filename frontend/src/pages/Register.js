@@ -1,0 +1,86 @@
+import { useState } from "react";
+import axios from "axios";
+import "./login.css";
+
+function Register() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  const register = async () => {
+    setMessage("");
+    setError("");
+
+    if (!email || !password) {
+      setError("All fields are required");
+      return;
+    }
+
+    try {
+      const res = await axios.post("http://localhost:5000/api/register", {
+        email,
+        password,
+      });
+      setMessage(res.data.message);
+    } catch (err) {
+      setError(err.response?.data?.message || "Registration failed");
+    }
+  };
+
+  return (
+    <div className="login-wrapper">
+      {/* LEFT PANEL — SAME AS LOGIN */}
+      <div className="login-left">
+        <h1>Gold Price Tracker</h1>
+        <p className="tagline">
+          Track live gold prices, market trends, and insights with a secure
+          full-stack platform.
+        </p>
+
+        <div className="price-box">
+          <span>Live Gold Price</span>
+          <h2>₹6,245 / gram</h2>
+          <p className="up">▲ 1.2% today</p>
+        </div>
+
+        <div className="features">
+          <div className="feature">
+            <span>📈</span>
+            <p>Real-time updates</p>
+          </div>
+          <div className="feature">
+            <span>🔒</span>
+            <p>Secure authentication</p>
+          </div>
+          <div className="feature">
+            <span>📊</span>
+            <p>Historical trends</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="login-right">
+        <div className="login-card">
+          <h2>Create Account</h2>
+          <p className="subtitle">Start tracking gold prices today</p>
+
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+
+          <label>Password</label>
+          <input type="password" placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)}/>
+
+          {error && <p className="error">{error}</p>}
+          {message && (<p className="success-message">{message}</p>)}
+
+          <button onClick={register} disabled={!email || !password}> Register</button>
+
+          <p className="register-text">Already have an account? <a href="/login">Login</a></p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Register;

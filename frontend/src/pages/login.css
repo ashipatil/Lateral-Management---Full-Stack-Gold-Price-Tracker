@@ -1,0 +1,246 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  position: relative;
+  background: linear-gradient(135deg,#0f3f35,#165a50,#1b6f63);
+  overflow: hidden;
+}
+
+.login-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:radial-gradient(circle at top left,rgba(255, 255, 255, 0.08),transparent 45%),radial-gradient(circle at bottom right,rgba(0, 0, 0, 0.25),transparent 55%);
+  pointer-events: none;
+}
+
+.login-left {
+  flex: 1;
+  padding: 70px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 1;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.login-left h1 {
+  font-size: 44px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #facc15, #fde68a, #eab308);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+}
+
+
+.tagline {
+  font-size: 18px;
+  max-width: 480px;
+  line-height: 1.65;
+  opacity: 0.95;
+  margin-bottom: 34px;
+}
+
+.price-box {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 20px 24px;
+  max-width: 300px;
+  margin-bottom: 36px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  position: relative;
+}
+
+.price-box span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.price-box h2 {
+  font-size: 28px;
+  margin: 8px 0;
+  color: #facc15;
+}
+
+.price-box .up {
+  font-size: 14px;
+  color: #86efac;
+}
+
+.features {
+  display: flex;
+  gap: 22px;
+}
+
+.feature {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 16px;
+  border-radius: 14px;
+  text-align: center;
+  width: 130px;
+  cursor: default;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.feature span {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.feature p {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.feature:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+}
+
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.97);
+  padding: 38px;
+  border-radius: 18px;
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.35);
+  animation: popIn 0.6s ease forwards;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.login-card h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 26px;
+}
+
+.login-card label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  margin-bottom: 18px;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #eab308;
+  box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.35);
+}
+
+.error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg,#eab308,#facc15);
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #1f2937;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 35px rgba(234, 179, 8, 0.55);
+}
+
+.login-card button:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.register-text {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.register-text a {
+  color: #eab308;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-text a:hover {
+  text-decoration: underline;
+}
+
+.success-message {
+  color: #16a34a;
+  font-size: 13px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
